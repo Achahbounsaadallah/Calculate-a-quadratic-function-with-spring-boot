@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Résolution équation du 2ème degré</title>
+</head>
+<body>
+<div class="container">
+
+<h2>Résolution de ax² + bx + c = 0</h2>
+
+<form th:action="@{/equation}" method="get">
+    <label>a</label>
+    <input type="number" step="any" name="a" required>
+
+    <label>b</label>
+    <input type="number" step="any" name="b" required>
+
+    <label>c</label>
+    <input type="number" step="any" name="c" required>
+
+    <button type="submit">Calculer</button>
+</form>
+
+<hr>
+
+<div class="result" th:if="${resultat != null}">
+    <p th:text="${resultat.getMessage}"></p>
+    <p th:if="${resultat.x1 != null}">
+        x1 = <span th:text="${resultat.x1}"></span>
+    </p>
+    <p th:if="${resultat.x2 != null}">
+        x2 = <span th:text="${resultat.x2}"></span>
+    </p>
+    <p th:if="${resultat.x2Complexe != null}">
+        x2 = <span th:text="${resultat.x2Complexe}"></span>
+    </p>
+    <p th:if="${resultat.x1Complexe != null}">
+        x2 = <span th:text="${resultat.x1Complexe}"></span>
+    </p>
+</div>
+
+</div>
+</body>
+
+</html>
